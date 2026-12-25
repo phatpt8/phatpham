@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
 import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download } from 'lucide-react';
 import { useThemeStore } from '../store/theme';
@@ -216,6 +217,20 @@ function ParallaxSection({ children, offset = 50, className = '' }) {
 
 export default function MePage() {
   const heroRef = useRef(null);
+  const { hash } = useLocation();
+  useEffect(() => {
+    const id = hash.slice(1);
+    if (!['about-me', 'side-projects-title'].includes(id)) return;
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
+    });
+    return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+  }, [hash]);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress: heroProgress } = useScroll({
     target: heroRef,
@@ -311,8 +326,8 @@ export default function MePage() {
         </section>
 
         {/* About */}
-        <ParallaxSection offset={30}>
-          <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
+        <section id="about-me" tabIndex={-1} aria-label="About me" className="scroll-mt-6">
+          <ParallaxSection offset={30} className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center">
             <motion.p
               className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed"
               initial={{ opacity: 0 }}
@@ -322,11 +337,11 @@ export default function MePage() {
             >
               {about}
             </motion.p>
-          </section>
-        </ParallaxSection>
+          </ParallaxSection>
+        </section>
 
         <section aria-labelledby="side-projects-title" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
-          <h2 id="side-projects-title" className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
+          <h2 id="side-projects-title" tabIndex={-1} className="scroll-mt-6 flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
             <Code2 size={20} className="text-primary" aria-hidden="true" />
             Side projects
           </h2>
