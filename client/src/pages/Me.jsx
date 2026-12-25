@@ -5,6 +5,7 @@ import { useThemeStore } from '../store/theme';
 import {
   identity,
   about,
+  sideProjects,
   titles,
   scrambleChars,
   quotes,
@@ -323,6 +324,23 @@ export default function MePage() {
             </motion.p>
           </section>
         </ParallaxSection>
+
+        <section aria-labelledby="side-projects-title" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
+          <h2 id="side-projects-title" className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
+            <Code2 size={20} className="text-primary" aria-hidden="true" />
+            Side projects
+          </h2>
+          {sideProjects.map((project) => (
+            <article key={project.name} className="glass rounded-xl p-5 sm:p-6 space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
+                <span className="text-sm text-muted-foreground">{project.status}</span>
+              </div>
+              <p className="text-sm sm:text-base text-foreground leading-relaxed">{project.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{project.details}</p>
+            </article>
+          ))}
+        </section>
 
         <section aria-label="Work experience" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6 sm:space-y-8 relative">
           <ParallaxSection offset={20}>
