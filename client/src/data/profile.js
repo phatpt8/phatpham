@@ -21,14 +21,7 @@ export const about =
   'cross-functional initiatives. I step into ambiguity, define the path forward, and ' +
   'bring others along rather than waiting for direction.';
 
-export const sideProjects = [
-  {
-    name: 'Agentic Design',
-    status: 'In development',
-    description: 'A design system platform for configuring foundation tokens and using component contracts to guide AI-assisted interface development.',
-    details: 'The current prototype includes Foundation Studio, shared tokens, and initial web components.',
-  },
-];
+export { default as sideProjects } from './side-projects.json';
 
 export const titles = ['Software Engineer', 'Builder', 'Problem Solver', 'Visualizer'];
 

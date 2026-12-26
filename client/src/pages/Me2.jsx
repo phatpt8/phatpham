@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
 import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useThemeStore } from '../store/theme';
-import { identity, tagline, about, titles, scrambleChars, experience, earlier, skills, education } from '../data/profile';
+import { identity, tagline, about, sideProjects, titles, scrambleChars, experience, earlier, skills, education } from '../data/profile';
 
 const EMAIL = identity.email;
 const LINKEDIN = identity.linkedin;
@@ -84,7 +84,7 @@ function SectionHeader({ index, label, title, icon: Icon }) {
   return (
     <div className="mb-8 sm:mb-10">
       <div className="flex items-center gap-3 mb-3">
-        <span className="font-mono text-xs text-primary tracking-[0.3em]">{index}</span>
+        <span aria-hidden="true" className="font-mono text-xs text-foreground tracking-[0.3em]">{index}</span>
         <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.35em] text-muted-foreground">{label}</span>
         <span className="h-px flex-1 bg-gradient-to-r from-primary/40 via-primary/15 to-transparent" />
         <span className="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--color-primary)]" />
@@ -360,9 +360,10 @@ const reveal = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 };
 
-function Section({ children, className = '' }) {
+function Section({ children, className = '', ...props }) {
   return (
     <motion.section
+      {...props}
       className={className}
       initial="hidden"
       whileInView="show"
@@ -593,9 +594,28 @@ export default function Me2Page() {
             </motion.p>
           </Section>
 
+          {/* ===== SIDE PROJECTS ===== */}
+          <Section aria-label="Side projects">
+            <SectionHeader index="01" label="Building" title="Side projects" icon={Code2} />
+            {sideProjects.map((project) => (
+              <motion.div key={project.name} variants={reveal}>
+                <Panel className="p-5 sm:p-6">
+                  <article className="space-y-3">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-semibold text-foreground">{project.url ? <a href={project.url} className="underline underline-offset-4 hover:text-primary">{project.name}</a> : project.name}</h3>
+                      <span className="text-sm text-muted-foreground">{project.status}</span>
+                    </div>
+                    <p className="text-sm sm:text-base text-foreground leading-relaxed">{project.description}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{project.details}</p>
+                  </article>
+                </Panel>
+              </motion.div>
+            ))}
+          </Section>
+
           {/* ===== EXPERIENCE ===== */}
           <Section aria-label="Work experience">
-            <SectionHeader index="01" label="Trajectory" title="Experience" icon={Briefcase} />
+            <SectionHeader index="02" label="Trajectory" title="Experience" icon={Briefcase} />
             <div className="relative">
               <div className="absolute left-[5px] top-2 bottom-2 w-px bg-gradient-to-b from-primary/60 via-primary/20 to-transparent hidden sm:block" />
               <div className="space-y-5 sm:space-y-6">
@@ -631,7 +651,7 @@ export default function Me2Page() {
 
           {/* ===== STACK ===== */}
           <Section aria-label="Technical stack">
-            <SectionHeader index="02" label="Systems" title="Technical Stack" icon={Code2} />
+            <SectionHeader index="03" label="Systems" title="Technical Stack" icon={Code2} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {Object.entries(skills).map(([category, items]) => (
                 <motion.div key={category} variants={reveal}>
@@ -652,7 +672,7 @@ export default function Me2Page() {
 
           {/* ===== EDUCATION ===== */}
           <Section aria-label="Education">
-            <SectionHeader index="03" label="Origin" title="Education" icon={GraduationCap} />
+            <SectionHeader index="04" label="Origin" title="Education" icon={GraduationCap} />
             <motion.div variants={reveal}>
               <Panel className="p-6 text-center">
                 <p className="font-medium text-lg">{education.degree}</p>
@@ -663,7 +683,7 @@ export default function Me2Page() {
 
           {/* ===== CONTACT ===== */}
           <Section aria-label="Contact">
-            <SectionHeader index="04" label="Transmission" />
+            <SectionHeader index="05" label="Transmission" />
             <motion.div variants={reveal}>
               <Panel className="p-8 sm:p-12 text-center glow">
                 <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight">Let's build something</h2>

@@ -348,7 +348,7 @@ export default function MePage() {
           {sideProjects.map((project) => (
             <article key={project.name} className="glass rounded-xl p-5 sm:p-6 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
+                <h3 className="text-lg font-semibold text-foreground">{project.url ? <a href={project.url} className="underline underline-offset-4 hover:text-primary">{project.name}</a> : project.name}</h3>
                 <span className="text-sm text-muted-foreground">{project.status}</span>
               </div>
               <p className="text-sm sm:text-base text-foreground leading-relaxed">{project.description}</p>

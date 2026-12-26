@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Agentic Design",
+    "status": "In development",
+    "description": "A design system platform for configuring foundation tokens and using component contracts to guide AI-assisted interface development.",
+    "details": "The current prototype includes Foundation Studio, shared tokens, and initial web components.",
+    "url": "https://github.com/phatpt8/agentic-design"
+  }
+]
