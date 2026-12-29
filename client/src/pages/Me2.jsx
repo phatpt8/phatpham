@@ -597,6 +597,7 @@ export default function Me2Page() {
           {/* ===== SIDE PROJECTS ===== */}
           <Section aria-label="Side projects">
             <SectionHeader index="01" label="Building" title="Side projects" icon={Code2} />
+            <div className="space-y-4 sm:space-y-6">
             {sideProjects.map((project) => (
               <motion.div key={project.name} variants={reveal}>
                 <Panel className="p-5 sm:p-6">
@@ -611,6 +612,7 @@ export default function Me2Page() {
                 </Panel>
               </motion.div>
             ))}
+            </div>
           </Section>
 
           {/* ===== EXPERIENCE ===== */}
