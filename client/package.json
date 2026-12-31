@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-social-pages.mjs && node --test scripts/generate-social-pages.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -120,6 +120,25 @@ export default function PostPage() {
   const nextPost = useNextPost(slug);
   const [pullProgress, setPullProgress] = useState(0);
   const [transitioning, setTransitioning] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('idle');
+  const shareUrl = new URL(`${import.meta.env.BASE_URL}blog/${encodeURIComponent(slug)}/`, window.location.origin).href;
+
+  useEffect(() => { setCopyStatus('idle'); }, [slug]);
+
+  useEffect(() => {
+    if (!post) return;
+    document.title = `${post.title} · Phat Pham`;
+    return () => { document.title = 'Phat Pham · Engineer & Builder'; };
+  }, [post?.title]);
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('unavailable');
+    }
+  };
   const triggeredRef = useRef(false);
   const threshold = 120;
 
@@ -310,6 +329,34 @@ export default function PostPage() {
             </div>
           )}
         </header>
+
+        {post.cover && (
+          <img
+            src={`${import.meta.env.BASE_URL}${post.cover}`}
+            alt={post.coverAlt}
+            width={post.coverWidth}
+            height={post.coverHeight}
+            className="w-full aspect-[1200/630] rounded-2xl object-cover border border-border"
+            fetchPriority="high"
+            decoding="async"
+          />
+        )}
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+          <button
+            type="button"
+            onClick={copyShareLink}
+            className="min-h-11 rounded-lg border border-border px-4 text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            Copy share link
+          </button>
+          <span role="status" className="text-muted-foreground">
+            {copyStatus === 'copied' && 'Share link copied.'}
+            {copyStatus === 'unavailable' && (
+              <>Copy this address: <a className="text-primary underline break-all" href={shareUrl}>{shareUrl}</a></>
+            )}
+          </span>
+        </div>
 
         <div className="prose max-w-none
           prose-headings:text-foreground prose-headings:font-semibold

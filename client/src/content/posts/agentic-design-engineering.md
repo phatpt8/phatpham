@@ -2,6 +2,10 @@
 title: Agentic Design: The Engineering Between a Prompt and a Product
 date: 2026-12-31
 tags: [ai, design-systems, engineering, frontend]
+cover: covers/cover-agentic-design-engineering.jpg
+coverAlt: Translucent interface panels and a modular structure emerging from architectural plans, connected by a looping line.
+coverWidth: 1200
+coverHeight: 630
 excerpt: What should a design system give an agent beyond components? A practical look at shared intent, visual validation, contributors, and the engineering work that still needs judgment.
 ---
 
