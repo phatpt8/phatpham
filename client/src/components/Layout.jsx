@@ -1,8 +1,17 @@
-import { Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import Nav from './Nav';
+import ScrollToTopButton from './ScrollToTopButton';
 
 export default function Layout() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname, hash]);
+
   return (
     <div className="min-h-screen flex flex-col">
       <Nav />
@@ -18,6 +27,7 @@ export default function Layout() {
       <footer className="border-t border-border/50 py-6 text-center text-sm text-muted-foreground">
         <p>Built with curiosity and craft · Phat Pham © {new Date().getFullYear()}</p>
       </footer>
+      <ScrollToTopButton />
     </div>
   );
 }

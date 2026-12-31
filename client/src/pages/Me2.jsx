@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
 import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useThemeStore } from '../store/theme';
-import { identity, tagline, about, sideProjects, titles, scrambleChars, experience, earlier, skills, education } from '../data/profile';
+import { identity, tagline, about, sideProjects, titles, experience, earlier, skills, education } from '../data/profile';
 
 const EMAIL = identity.email;
 const LINKEDIN = identity.linkedin;
@@ -268,55 +268,30 @@ function CosmicBackground() {
 
 function FlipTitle() {
   const prefersReducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(titles[0]);
-  const indexRef = useRef(0);
+  const [titleIndex, setTitleIndex] = useState(0);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      const interval = setInterval(() => {
-        indexRef.current = (indexRef.current + 1) % titles.length;
-        setDisplay(titles[indexRef.current]);
-      }, 4000);
-      return () => clearInterval(interval);
-    }
-
-    const interval = setInterval(() => {
-      indexRef.current = (indexRef.current + 1) % titles.length;
-      const target = titles[indexRef.current];
-      const maxLen = Math.max(display.length, target.length);
-      const delays = Array.from({ length: maxLen }, () => Math.random() * 800);
-      const settled = new Array(maxLen).fill(false);
-      const current = display.padEnd(maxLen, ' ').split('');
-
-      const tick = setInterval(() => {
-        const now = Date.now();
-        let allDone = true;
-        for (let i = 0; i < maxLen; i++) {
-          if (settled[i]) continue;
-          if (now - start > delays[i] + i * 50) {
-            current[i] = target[i] || '';
-            settled[i] = true;
-          } else {
-            current[i] = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-            allDone = false;
-          }
-        }
-        setDisplay(current.join('').trimEnd());
-        if (allDone) clearInterval(tick);
-      }, 70);
-      const start = Date.now();
-    }, 4000);
-
-    return () => clearInterval(interval);
+    if (prefersReducedMotion || titles.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setTitleIndex((currentIndex) => (currentIndex + 1) % titles.length);
+    }, 5000);
+    return () => window.clearInterval(timer);
   }, [prefersReducedMotion]);
 
   return (
     <div className="h-7 sm:h-9 flex items-center justify-center font-mono" aria-hidden="true">
-      {display.split('').map((char, i) => (
-        <span key={i} className="inline-block text-base sm:text-xl font-semibold text-primary tracking-wide transition-all duration-75">
-          {char === ' ' ? '\u00A0' : char}
-        </span>
-      ))}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={titleIndex}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: 'easeOut' }}
+          className="inline-block text-base sm:text-xl font-semibold text-primary tracking-wide"
+        >
+          {titles[titleIndex]}
+        </motion.span>
+      </AnimatePresence>
     </div>
   );
 }
