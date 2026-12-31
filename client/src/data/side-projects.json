@@ -4,10 +4,10 @@
     "status": "In development",
     "description": "A design system platform for configuring foundation tokens and using component contracts to guide AI-assisted interface development.",
     "details": "The current prototype includes Foundation Studio, shared tokens, and initial web components.",
-    "url": "https://github.com/phatpt8/agentic-design"
+    "url": "https://phatpt8.github.io/agentic-design/"
   },
   {
-    "name": "Eight Bit Wallpaper Lab",
+    "name": "EightBit playground",
     "status": "In development",
     "description": "Turn a photo into a pixel-art wallpaper with calming animated effects.",
     "details": "Create a wallpaper in your browser, adjust the crop and motion, and export a PNG or looping GIF.",
