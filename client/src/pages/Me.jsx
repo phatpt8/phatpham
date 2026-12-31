@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
-import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck } from 'lucide-react';
+import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck, Moon, Sun } from 'lucide-react';
+import { useThemeStore } from '../store/theme';
 import {
   identity,
   about,
@@ -76,6 +77,8 @@ export default function MePage() {
   const heroRef = useRef(null);
   const [showStickyIdentity, setShowStickyIdentity] = useState(false);
   const { hash } = useLocation();
+  const theme = useThemeStore((state) => state.theme);
+  const toggleTheme = useThemeStore((state) => state.toggle);
   useEffect(() => {
     const id = hash.slice(1);
     if (!['about-me', 'side-projects-title'].includes(id)) return;
@@ -110,18 +113,20 @@ export default function MePage() {
       <div className="relative">
         <GridBackground />
 
-        <AnimatePresence>
-          {showStickyIdentity && (
-            <motion.div
-              role="region"
-              aria-label="Persistent profile summary"
-              className="fixed inset-x-0 top-3 z-40 px-4 sm:px-6 pointer-events-none"
-              initial={{ y: -12 }}
-              animate={{ y: 0 }}
-              exit={{ y: -8 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-            >
-              <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4" style={{ backgroundColor: 'var(--color-card)' }}>
+        <div className="fixed inset-x-0 top-3 z-50 px-4 sm:px-6 pointer-events-none">
+          <div className="mx-auto flex max-w-5xl items-center justify-end gap-2">
+            <AnimatePresence>
+              {showStickyIdentity && (
+                <motion.div
+                  role="region"
+                  aria-label="Persistent profile summary"
+                  className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4"
+                  style={{ backgroundColor: 'var(--color-card)' }}
+                  initial={{ y: -12 }}
+                  animate={{ y: 0 }}
+                  exit={{ y: -8 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                >
                 <div className="min-w-0">
                   <p className="text-sm sm:text-base font-semibold leading-tight">Phat Pham<span className="text-primary">.</span></p>
                   <p className="truncate text-[10px] sm:text-xs text-muted-foreground">Senior Engineer · AI-native platforms &amp; payments</p>
@@ -134,10 +139,34 @@ export default function MePage() {
                 >
                   <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
                 </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <nav
+              aria-label="Profile navigation"
+              className="flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card p-1 shadow-sm pointer-events-auto"
+              style={{ backgroundColor: 'var(--color-card)' }}
+            >
+              <NavLink
+                to="/blog"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                Writing
+              </NavLink>
+              <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              >
+                {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+              </button>
+            </nav>
+          </div>
+        </div>
 
         <section ref={heroRef} aria-labelledby="page-title" className="relative min-h-[72vh] flex items-center justify-center px-4 sm:px-6 py-16">
           <motion.div
