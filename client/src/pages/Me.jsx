@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
 import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck } from 'lucide-react';
 import {
   identity,
@@ -74,6 +74,7 @@ function ParallaxSection({ children, offset = 50, className = '' }) {
 
 export default function MePage() {
   const heroRef = useRef(null);
+  const [showStickyIdentity, setShowStickyIdentity] = useState(false);
   const { hash } = useLocation();
   useEffect(() => {
     const id = hash.slice(1);
@@ -96,10 +97,47 @@ export default function MePage() {
   const heroY = useTransform(heroProgress, [0, 1], [0, prefersReducedMotion ? 0 : 64]);
   const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
 
+  useMotionValueEvent(heroProgress, 'change', (progress) => {
+    setShowStickyIdentity(progress >= 0.82);
+  });
+
+  useEffect(() => {
+    setShowStickyIdentity(heroProgress.get() >= 0.82);
+  }, [heroProgress, hash]);
+
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative">
         <GridBackground />
+
+        <AnimatePresence>
+          {showStickyIdentity && (
+            <motion.div
+              role="region"
+              aria-label="Persistent profile summary"
+              className="fixed inset-x-0 top-3 z-40 pl-4 pr-20 sm:pl-6 sm:pr-24 pointer-events-none"
+              initial={{ y: -12 }}
+              animate={{ y: 0 }}
+              exit={{ y: -8 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4" style={{ backgroundColor: 'var(--color-card)' }}>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-base font-semibold leading-tight">Phat Pham<span className="text-primary">.</span></p>
+                  <p className="truncate text-[10px] sm:text-xs text-muted-foreground">Senior Engineer · AI-native platforms &amp; payments</p>
+                </div>
+                <a
+                  href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
+                  download={identity.cvDownloadName}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-medium hover:border-primary/50 hover:text-primary transition-colors sm:px-3"
+                  aria-label="Download Phat Pham's CV"
+                >
+                  <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <section ref={heroRef} aria-labelledby="page-title" className="relative min-h-[72vh] flex items-center justify-center px-4 sm:px-6 py-16">
           <motion.div
