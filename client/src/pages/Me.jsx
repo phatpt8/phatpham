@@ -114,57 +114,60 @@ export default function MePage() {
         <GridBackground />
 
         <div className="fixed inset-x-0 top-3 z-50 px-4 sm:px-6 pointer-events-none">
-          <div className="mx-auto flex max-w-5xl items-center justify-end gap-2">
-            <AnimatePresence>
-              {showStickyIdentity && (
-                <motion.div
-                  role="region"
-                  aria-label="Persistent profile summary"
-                  className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4"
-                  style={{ backgroundColor: 'var(--color-card)' }}
-                  initial={{ y: -12 }}
-                  animate={{ y: 0 }}
-                  exit={{ y: -8 }}
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                >
-                <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-semibold leading-tight">Phat Pham<span className="text-primary">.</span></p>
-                  <p className="truncate text-[10px] sm:text-xs text-muted-foreground">Senior Engineer · AI-native platforms &amp; payments</p>
-                </div>
-                <a
-                  href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
-                  download={identity.cvDownloadName}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border px-2.5 py-2 text-xs font-medium hover:border-primary/50 hover:text-primary transition-colors sm:px-3"
-                  aria-label="Download Phat Pham's CV"
-                >
-                  <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
-                </a>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <nav
-              aria-label="Profile navigation"
-              className="flex shrink-0 items-center gap-1 rounded-xl border border-border bg-card p-1 shadow-sm pointer-events-auto"
+          <div className="mx-auto flex max-w-5xl justify-end">
+            <motion.div
+              layout
+              transition={{ layout: { duration: 0.2, ease: 'easeOut' } }}
+              className="flex h-12 max-w-full items-center gap-0.5 rounded-2xl border border-border/90 bg-card p-1 shadow-md pointer-events-auto"
               style={{ backgroundColor: 'var(--color-card)' }}
             >
-              <NavLink
-                to="/blog"
-                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                Writing
-              </NavLink>
-              <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-              >
-                {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
-              </button>
-            </nav>
+              <AnimatePresence initial={false}>
+                {showStickyIdentity && (
+                  <motion.div
+                    role="region"
+                    aria-label="Persistent profile summary"
+                    className="flex h-10 min-w-0 items-center gap-2 px-2 sm:gap-3 sm:px-3"
+                    initial={{ opacity: 0, x: 8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 8 }}
+                    transition={{ duration: 0.18, ease: 'easeOut' }}
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold leading-4 sm:text-base">Phat Pham<span className="text-primary">.</span></p>
+                      <p className="hidden truncate text-[10px] leading-3.5 text-muted-foreground sm:block">Senior Engineer · AI-native platforms &amp; payments</p>
+                    </div>
+                    <a
+                      href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
+                      download={identity.cvDownloadName}
+                      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:border sm:border-border sm:px-2.5"
+                      aria-label="Download Phat Pham's CV"
+                    >
+                      <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
+                    </a>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {showStickyIdentity && <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-border" />}
+
+              <nav aria-label="Profile navigation" className="flex h-10 shrink-0 items-center">
+                <NavLink
+                  to="/blog"
+                  className="inline-flex h-10 items-center rounded-xl px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                >
+                  Writing
+                </NavLink>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                  title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+                >
+                  {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+                </button>
+              </nav>
+            </motion.div>
           </div>
         </div>
 
