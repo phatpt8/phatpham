@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { LogOut, Moon, Sun } from 'lucide-react';
 import { useAuthStore } from '../store/auth';
 import { useThemeStore } from '../store/theme';
@@ -11,8 +11,11 @@ const navLinkClass = ({ isActive }) =>
   }`;
 
 export default function Nav() {
+  const { pathname } = useLocation();
   const { user, logout } = useAuthStore();
   const { theme, toggle: toggleTheme } = useThemeStore();
+
+  if (pathname === '/me' || pathname === '/') return null;
 
   return (
     <header className="relative z-40 w-full border-b border-border/70 bg-background px-4 sm:px-6">
