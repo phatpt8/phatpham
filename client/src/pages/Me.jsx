@@ -115,7 +115,7 @@ export default function MePage() {
             <motion.div
               role="region"
               aria-label="Persistent profile summary"
-              className="fixed inset-x-0 top-3 z-40 pl-4 pr-20 sm:pl-6 sm:pr-24 pointer-events-none"
+              className="fixed inset-x-0 top-3 z-40 px-4 sm:px-6 pointer-events-none"
               initial={{ y: -12 }}
               animate={{ y: 0 }}
               exit={{ y: -8 }}
@@ -206,7 +206,7 @@ export default function MePage() {
           </div>
         </section>
 
-        <section aria-label="Work experience" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6 sm:space-y-8 relative">
+        <section aria-label="Work experience" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6 sm:space-y-8 relative">
           <ParallaxSection offset={20}>
             <h2 className="flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
               <Briefcase size={20} className="text-primary" aria-hidden="true" />
@@ -318,7 +318,7 @@ export default function MePage() {
 
         {/* Technical Skills */}
         <ParallaxSection offset={25}>
-          <section aria-label="Technical stack" className="max-w-4xl mx-auto px-6 py-16 space-y-8">
+          <section aria-label="Technical stack" className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-8">
             <h2 className="flex items-center justify-center gap-2 text-2xl font-semibold">
               <Code2 size={22} className="text-primary" aria-hidden="true" />
               Technical Stack
