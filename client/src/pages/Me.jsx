@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
-import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck, Menu, X, Sun, Moon, LogOut } from 'lucide-react';
-import { useAuthStore } from '../store/auth';
-import { useThemeStore } from '../store/theme';
+import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck } from 'lucide-react';
 import {
   identity,
   about,
@@ -77,12 +75,7 @@ function ParallaxSection({ children, offset = 50, className = '' }) {
 export default function MePage() {
   const heroRef = useRef(null);
   const [showStickyIdentity, setShowStickyIdentity] = useState(false);
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const { hash } = useLocation();
-  const user = useAuthStore((state) => state.user);
-  const logout = useAuthStore((state) => state.logout);
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggle);
   useEffect(() => {
     const id = hash.slice(1);
     if (!['about-me', 'side-projects-title'].includes(id)) return;
@@ -112,34 +105,23 @@ export default function MePage() {
     setShowStickyIdentity(heroProgress.get() >= 0.82);
   }, [heroProgress, hash]);
 
-  useEffect(() => {
-    if (!profileMenuOpen) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setProfileMenuOpen(false);
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [profileMenuOpen]);
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative">
         <GridBackground />
 
-        <div className="fixed inset-x-0 top-3 z-50 px-4 sm:px-6 pointer-events-none">
-          <div className="mx-auto flex max-w-5xl items-start justify-end gap-2">
-            <AnimatePresence>
-              {showStickyIdentity && (
-                <motion.div
-                  role="region"
-                  aria-label="Persistent profile summary"
-                  className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4"
-                  style={{ backgroundColor: 'var(--color-card)' }}
-                  initial={{ y: -12 }}
-                  animate={{ y: 0 }}
-                  exit={{ y: -8 }}
-                  transition={{ duration: 0.2, ease: 'easeOut' }}
-                >
+        <AnimatePresence>
+          {showStickyIdentity && (
+            <motion.div
+              role="region"
+              aria-label="Persistent profile summary"
+              className="fixed inset-x-0 top-3 z-40 px-4 sm:px-6 pointer-events-none"
+              initial={{ y: -12 }}
+              animate={{ y: 0 }}
+              exit={{ y: -8 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
+              <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2.5 shadow-md pointer-events-auto sm:px-4" style={{ backgroundColor: 'var(--color-card)' }}>
                 <div className="min-w-0">
                   <p className="text-sm sm:text-base font-semibold leading-tight">Phat Pham<span className="text-primary">.</span></p>
                   <p className="truncate text-[10px] sm:text-xs text-muted-foreground">Senior Engineer · AI-native platforms &amp; payments</p>
@@ -152,47 +134,10 @@ export default function MePage() {
                 >
                   <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
                 </a>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <div className="relative shrink-0 pointer-events-auto">
-              <button
-                type="button"
-                onClick={() => setProfileMenuOpen((open) => !open)}
-                className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-card text-foreground shadow-sm transition-colors hover:border-primary/50 hover:text-primary"
-                aria-label={profileMenuOpen ? 'Close navigation' : 'Open navigation'}
-                aria-expanded={profileMenuOpen}
-                aria-controls="profile-navigation"
-              >
-                {profileMenuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
-              </button>
-              <AnimatePresence>
-                {profileMenuOpen && (
-                  <motion.nav
-                    id="profile-navigation"
-                    aria-label="Profile navigation"
-                    className="absolute right-0 top-[calc(100%+0.5rem)] w-48 rounded-xl border border-border bg-card p-1.5 shadow-lg"
-                    initial={{ opacity: 0, y: -6, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -4, scale: 0.98 }}
-                    transition={{ duration: 0.16, ease: 'easeOut' }}
-                  >
-                    <NavLink to="/me" end onClick={() => setProfileMenuOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Portfolio</NavLink>
-                    <NavLink to="/blog" onClick={() => setProfileMenuOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Writing</NavLink>
-                    {user && <NavLink to="/editor" onClick={() => setProfileMenuOpen(false)} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-muted">Editor</NavLink>}
-                    <div className="my-1 border-t border-border" />
-                    <button type="button" onClick={() => { toggleTheme(); setProfileMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-muted">
-                      {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
-                      Switch to {theme === 'dark' ? 'light' : 'dark'} theme
-                    </button>
-                    {user && <button type="button" onClick={() => { logout(); setProfileMenuOpen(false); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-muted"><LogOut size={16} aria-hidden="true" />Log out</button>}
-                  </motion.nav>
-                )}
-              </AnimatePresence>
-            </div>
-          </div>
-        </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <section ref={heroRef} aria-labelledby="page-title" className="relative min-h-[72vh] flex items-center justify-center px-4 sm:px-6 py-16">
           <motion.div
