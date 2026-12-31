@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
-import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck, Moon, Sun } from 'lucide-react';
+import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck, Moon, Sun, BookOpen } from 'lucide-react';
 import { useThemeStore } from '../store/theme';
 import {
   identity,
@@ -55,6 +55,8 @@ function GridBackground() {
     </div>
   );
 }
+
+const floatingActionClass = 'inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl px-2 text-xs font-medium text-muted-foreground cursor-pointer transition-[background-color,color] duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50';
 
 function ParallaxSection({ children, offset = 50, className = '' }) {
   const ref = useRef(null);
@@ -136,14 +138,6 @@ export default function MePage() {
                       <p className="truncate text-sm font-semibold leading-4 sm:text-base">Phat Pham<span className="text-primary">.</span></p>
                       <p className="hidden truncate text-[10px] leading-3.5 text-muted-foreground sm:block">Senior Engineer · AI-native platforms &amp; payments</p>
                     </div>
-                    <a
-                      href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
-                      download={identity.cvDownloadName}
-                      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:border sm:border-border sm:px-2.5"
-                      aria-label="Download Phat Pham's CV"
-                    >
-                      <Download size={14} aria-hidden="true" /> <span className="hidden sm:inline">CV</span>
-                    </a>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -151,20 +145,32 @@ export default function MePage() {
               {showStickyIdentity && <span aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-border" />}
 
               <nav aria-label="Profile navigation" className="flex h-10 shrink-0 items-center">
+                {showStickyIdentity && (
+                  <a
+                    href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
+                    download={identity.cvDownloadName}
+                    className={floatingActionClass}
+                    aria-label="Download Phat Pham's CV"
+                    title="Download CV"
+                  >
+                    <Download size={15} aria-hidden="true" /> <span>CV</span>
+                  </a>
+                )}
                 <NavLink
                   to="/blog"
-                  className="inline-flex h-10 items-center rounded-xl px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className={floatingActionClass}
                 >
-                  Writing
+                  <BookOpen size={15} aria-hidden="true" /> <span>Writing</span>
                 </NavLink>
                 <button
                   type="button"
                   onClick={toggleTheme}
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className={floatingActionClass}
                   aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
                   title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
                 >
-                  {theme === 'dark' ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+                  {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+                  <span>Theme</span>
                 </button>
               </nav>
             </motion.div>
