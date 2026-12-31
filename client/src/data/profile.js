@@ -12,14 +12,16 @@ export const identity = {
 };
 
 export const tagline =
-  'I turn ambiguous problems into reliable, high-scale products, owning the path from architecture to shipping.';
+  'I build customer-facing platforms and payment journeys, from the first product conversation through a safe rollout.';
 
 export const about =
-  'Building high-traffic web platforms from zero to scale. I own problems ' +
-  'end-to-end, from shaping architecture and aligning stakeholders to shipping reliable, ' +
-  'user-facing software at pace. Equally sharp working independently and leading ' +
-  'cross-functional initiatives. I step into ambiguity, define the path forward, and ' +
-  'bring others along rather than waiting for direction.';
+  'Senior full-stack engineer with 8+ years building customer-facing applications, internal tools, APIs, and microservices across travel, payments, public safety, and e-commerce. I turn user and business needs into scoped technical work, partner closely with product and engineering, and use experiments and production signals to guide what ships next.';
+
+export const proofPoints = [
+  { value: '20+', label: 'markets supported at Omio and Just Eat Takeaway' },
+  { value: '42%', label: 'faster time to ship at Just Eat Takeaway' },
+  { value: '60%', label: 'faster builds after Axon platform modernization' },
+];
 
 export { default as sideProjects } from './side-projects.json';
 
@@ -46,10 +48,11 @@ export const experience = [
     location: 'Berlin, Germany',
     team: 'Platform Core & Payments',
     highlights: [
-      'Drives technical direction across multiple projects spanning the search orchestrator, booking funnel, payment-as-a-service, and shared UI components, treating product conversion rate (CVR) and business metrics as first-class engineering goals',
-      'Works in a build-and-fail-fast mode, shipping experiments quickly, measuring real impact, and doubling down on what moves the metrics',
-      'Shifted to an AI-native way of working, embedding AI across daily engineering from planning and execution to verification, multiplying personal output and sharing the patterns org-wide',
-      'Closed a cross-team error monitoring gap that cut on-call alert noise by 70%, making the on-call rotation calmer and faster to act on real incidents',
+      'Owns features from discovery to rollout across booking, payment, ancillary, and search journeys in 20+ markets; turns user and business needs into technical requirements, success measures, and guardrails',
+      'Ships customer-facing payment flows, REST API changes, and provider integrations; automates refund and chargeback report imports through scheduled SFTP and API jobs',
+      'Tests booking and payment experiences with focused audiences, using acceptance, bookings, usage, A/B results, and survey feedback to guide refinement and rollout',
+      'Uses coding agents with task context, explicit guardrails, human review, and automated verification; contributes improvements to shared agent guidance and tooling security',
+      'Expanded Cypress end-to-end coverage across 20+ authentication, payment, account, and booking journeys; standardized monitoring, ADRs, investigation guides, and team playbooks',
     ],
   },
   {
@@ -61,10 +64,10 @@ export const experience = [
     location: 'Berlin, Germany',
     team: 'Core Platform',
     highlights: [
-      'Grew into a go-to technical expert, solving a wide range of problems at massive scale and serving as the reliable person teammates turned to for hard technical questions',
-      'Owned application infrastructure for a multi-market ordering platform, optimizing request traffic and data delivery across markets in close collaboration with Cloudflare Workers',
-      'Drove many successful initiatives including large-scale page migrations, running A/B tests and short-lived experiments to validate ideas fast and improve the product at scale',
-      'Adopted the latest technologies pragmatically and continued mentoring engineers into autonomous, confident contributors',
+      'Led React architecture for a central ordering platform used by 10+ teams across 20+ countries, building reusable applications, components, and native webviews',
+      'Partnered with product, UX, and backend teams to ship accessible, responsive, cross-browser flows and improve performance using Core Web Vitals, RUM, and heatmaps',
+      'Reduced time to ship from 12 to 7 days (42%), cut engineer ramp-up by 30%, and mentored four engineers',
+      'Built and maintained unit, integration, and end-to-end coverage with Jest, Testing Library, and Cypress; worked with Sentry and Datadog for production telemetry',
     ],
   },
   {
@@ -76,10 +79,9 @@ export const experience = [
     location: 'Remote',
     team: 'Core Platform',
     highlights: [
-      'Built mission-critical software trusted by law enforcement, where correctness was non-negotiable and every technical detail mattered',
-      'Drove decisions with evidence, validating ideas through proof-of-concepts and clear design documentation in a rigorous, heavily-documented engineering culture',
-      'Supported and modernized a 20+ year-old legacy C# platform, leading a full-stack migration to React + TypeScript that cut build times 60% and halved production bug rates',
-      'Shipped an accessibility-compliant component library adopted across 6 products and 40+ engineers, and began mentoring fellow engineers',
+      'Migrated the global web platform from C# and JavaScript to TypeScript and React, reducing build times by 60% and service latency by 30%',
+      'Maintained 99% uptime and p95 latency below 100 ms across services in the US, Australia, and EU',
+      'Built accessible shared components and REST/gRPC services on Kubernetes, with structured logs and OpenTelemetry traces',
     ],
   },
   {
@@ -91,9 +93,8 @@ export const experience = [
     location: 'Vietnam',
     team: 'Checkout & Payments',
     highlights: [
-      'Thrived in a high-pressure, planet-scale environment serving billions of users across Southeast Asia',
-      'Became the domain expert for the checkout and payment funnel, owning the frontend that processed millions of transactions daily under strict latency SLAs (p99 < 200ms)',
-      'Built an incident and risk management tool adopted by the Alibaba GOC 911 team, cutting escalation time from 15 minutes to under 2',
+      'Built checkout and payment flows for a high-traffic regional marketplace, tracking conversion and payment success alongside transaction health and wallet adoption',
+      'Maintained 99% service uptime and built an internal incident and risk-management tool used by Alibaba GOC 911 to speed escalation and resolution',
     ],
   },
 ];
@@ -114,12 +115,12 @@ export const earlier = [
 ];
 
 export const skills = {
-  'Frontend & UI': ['React', 'Next.js', 'TypeScript', 'Micro-frontends', 'SSR/SSG', 'Performance Tuning'],
-  'Backend & APIs': ['Node.js', 'REST', 'gRPC', 'Event-driven Architecture', 'Scala'],
-  'System Design': ['Distributed Systems', 'Domain-Driven Design', 'CQRS', 'High Availability'],
-  'Infrastructure': ['AWS', 'Kubernetes', 'Terraform', 'GitOps (Argo CD)', 'Observability'],
-  'Engineering Excellence': ['TDD', 'E2E Testing', 'CI/CD Pipelines', 'Monorepo Architecture', 'ADRs'],
-  'Leadership & AI': ['Technical Strategy', 'Cross-team Influence', 'Mentorship', 'AI-augmented Workflows'],
+  'Frontend & UX': ['TypeScript', 'React', 'Next.js', 'Design systems', 'Accessibility', 'Core Web Vitals'],
+  'Backend & APIs': ['Node.js', 'REST', 'GraphQL', 'gRPC', 'Payment integrations', 'Microservices'],
+  'Cloud & delivery': ['AWS', 'GCP', 'Azure', 'Kubernetes', 'Terraform', 'Argo CD'],
+  'Testing & operations': ['Jest', 'Testing Library', 'Cypress', 'Playwright', 'Datadog', 'OpenTelemetry'],
+  'Product engineering': ['Experimentation', 'Production observability', 'Technical discovery', 'Cross-team delivery'],
+  'AI & engineering practice': ['Coding agents', 'AI-assisted testing', 'Task guardrails', 'Human review', 'ADRs'],
 };
 
 export const education = {

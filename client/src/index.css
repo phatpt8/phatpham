@@ -5,39 +5,42 @@
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --color-primary: #6366f1;
+  --color-primary: #477968;
   --color-primary-foreground: #ffffff;
-  --color-accent: #818cf8;
+  --color-accent: #946343;
   --color-accent-foreground: #ffffff;
   --color-destructive: #ef4444;
 }
 
 :root.dark {
-  --color-background: #0a0a0f;
-  --color-foreground: #fafafa;
-  --color-muted: #18181b;
-  --color-muted-foreground: #a1a1aa;
-  --color-card: #111116;
-  --color-card-foreground: #fafafa;
-  --color-border: #27272a;
-  --glass-bg: rgba(17, 17, 22, 0.7);
-  --glass-border: rgba(99, 102, 241, 0.1);
-  --glow-color: rgba(99, 102, 241, 0.15);
-  --glow-spread: rgba(99, 102, 241, 0.05);
+  --color-primary: #9ac8b5;
+  --color-primary-foreground: #10211b;
+  --color-accent: #d5a77f;
+  --color-background: #171c20;
+  --color-foreground: #edf1f0;
+  --color-muted: #20272b;
+  --color-muted-foreground: #aab5b4;
+  --color-card: #20272b;
+  --color-card-foreground: #edf1f0;
+  --color-border: #364147;
+  --glass-bg: #20272b;
+  --glass-border: #364147;
+  --glow-color: rgba(154, 200, 181, 0.08);
+  --glow-spread: rgba(154, 200, 181, 0.025);
 }
 
 :root.light {
-  --color-background: #fafafa;
-  --color-foreground: #0f0f14;
-  --color-muted: #f0f0f3;
-  --color-muted-foreground: #52525b;
-  --color-card: #ffffff;
-  --color-card-foreground: #0f0f14;
-  --color-border: #e4e4e7;
-  --glass-bg: rgba(255, 255, 255, 0.8);
-  --glass-border: rgba(99, 102, 241, 0.12);
-  --glow-color: rgba(99, 102, 241, 0.08);
-  --glow-spread: rgba(99, 102, 241, 0.03);
+  --color-background: #f2f5f3;
+  --color-foreground: #18231f;
+  --color-muted: #e8eeea;
+  --color-muted-foreground: #52635b;
+  --color-card: #fbfcfb;
+  --color-card-foreground: #18231f;
+  --color-border: #d4dfd9;
+  --glass-bg: #fbfcfb;
+  --glass-border: #d4dfd9;
+  --glow-color: rgba(71, 121, 104, 0.08);
+  --glow-spread: rgba(71, 121, 104, 0.025);
 }
 
 @layer base {
@@ -72,13 +75,12 @@
 @layer utilities {
   .glass {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
-    transition: background 0.3s ease, border-color 0.3s ease;
+    transition: border-color 0.18s ease;
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, #6366f1, #a78bfa, #818cf8);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

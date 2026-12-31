@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, BookOpen, PenTool, LogOut, Sun, Moon } from 'lucide-react';
+import { User, BookOpen, PenTool, LogOut, Sun, Moon, Menu, X } from 'lucide-react';
 import { useAuthStore } from '../store/auth';
 import { useThemeStore } from '../store/theme';
 
@@ -194,10 +194,10 @@ export default function Nav() {
                           aria-current={location.pathname === item.to ? 'page' : undefined}
                         >
                           <div
-                            className={`w-11 h-11 rounded-full flex items-center justify-center shadow-sm backdrop-blur-xl transition-colors ${
+                            className={`w-11 h-11 rounded-full flex items-center justify-center border transition-colors ${
                               location.pathname === item.to
-                                ? 'bg-primary/70 text-primary-foreground border border-white/20'
-                                : 'bg-white/10 border border-white/15 text-foreground hover:bg-white/20'
+                                ? 'bg-primary text-primary-foreground border-primary'
+                                : 'bg-card border-border text-foreground hover:border-primary/50'
                             }`}
                           >
                             <item.icon size={18} aria-hidden="true" />
@@ -214,7 +214,7 @@ export default function Nav() {
                           className="flex flex-col items-center gap-1 cursor-pointer"
                           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
                         >
-                          <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-foreground hover:bg-white/20 shadow-sm backdrop-blur-xl transition-colors">
+                          <div className="w-11 h-11 rounded-full flex items-center justify-center bg-card border border-border text-foreground hover:border-primary/50 transition-colors">
                             {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
                           </div>
                           <span className="text-[10px] font-medium text-foreground hidden sm:block">
@@ -229,7 +229,7 @@ export default function Nav() {
                           className="flex flex-col items-center gap-1 cursor-pointer"
                           aria-label="Log out"
                         >
-                          <div className="w-11 h-11 rounded-full flex items-center justify-center bg-white/10 border border-white/15 text-destructive hover:bg-white/20 shadow-sm backdrop-blur-xl transition-colors">
+                          <div className="w-11 h-11 rounded-full flex items-center justify-center bg-card border border-border text-destructive hover:border-destructive/50 transition-colors">
                             <LogOut size={18} aria-hidden="true" />
                           </div>
                           <span className="text-[10px] font-medium text-foreground hidden sm:block">
@@ -249,7 +249,7 @@ export default function Nav() {
             onPointerDown={handlePointerDown}
             onClick={handleClick}
             onKeyDown={handleKeyDown}
-            className="relative w-14 h-14 rounded-full bg-primary/70 backdrop-blur-xl text-primary-foreground shadow-[0_0_15px_rgba(99,102,241,0.2)] border border-white/10 flex items-center justify-center cursor-grab active:cursor-grabbing text-2xl select-none"
+            className="relative w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-sm border border-primary flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
             whileTap={{ scale: 0.9 }}
             animate={{ rotate: open ? 180 : 0, scale: open ? 1.1 : 1 }}
             transition={{ type: 'spring', stiffness: 300, damping: 20 }}
@@ -258,7 +258,7 @@ export default function Nav() {
             aria-haspopup="menu"
             aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           >
-            <span aria-hidden="true">{open ? '✕' : location.pathname === '/me2' ? '🚀' : '🥦'}</span>
+            {open ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
           </motion.button>
         </motion.div>
       </nav>

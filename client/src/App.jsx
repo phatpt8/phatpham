@@ -1,14 +1,15 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/auth';
 import { useThemeStore } from './store/theme';
 import Layout from './components/Layout';
-import MePage from './pages/Me';
-import Me2Page from './pages/Me2';
-import BlogPage from './pages/Blog';
-import PostPage from './pages/Post';
-import EditorPage from './pages/Editor';
-import LoginPage from './pages/Login';
+
+const MePage = lazy(() => import('./pages/Me'));
+const Me2Page = lazy(() => import('./pages/Me2'));
+const BlogPage = lazy(() => import('./pages/Blog'));
+const PostPage = lazy(() => import('./pages/Post'));
+const EditorPage = lazy(() => import('./pages/Editor'));
+const LoginPage = lazy(() => import('./pages/Login'));
 
 export default function App() {
   const initAuth = useAuthStore((s) => s.init);
@@ -20,6 +21,7 @@ export default function App() {
   }, [initAuth, initTheme]);
 
   return (
+    <Suspense fallback={<div className="min-h-screen bg-background" aria-label="Loading page" />}>
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Navigate to="/me" replace />} />
@@ -32,5 +34,6 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

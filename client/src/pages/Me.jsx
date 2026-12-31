@@ -1,20 +1,18 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
+import { motion, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
 import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download } from 'lucide-react';
-import { useThemeStore } from '../store/theme';
 import {
   identity,
   about,
+  tagline,
   sideProjects,
-  titles,
-  scrambleChars,
-  quotes,
   experience,
   earlier,
   skills,
   education,
   hexToRgbTriplet,
+  proofPoints,
 } from '../data/profile';
 
 function CompanyLogo({ src, alt, className = '' }) {
@@ -51,161 +49,19 @@ function LinkedinIcon({ size = 14 }) {
 function GridBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
-      <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(92,125,109,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(92,125,109,0.035)_1px,transparent_1px)] bg-[size:64px_64px]" />
     </div>
   );
-}
-
-function FlipTitle() {
-  const prefersReducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(titles[0]);
-  const indexRef = useRef(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      const interval = setInterval(() => {
-        indexRef.current = (indexRef.current + 1) % titles.length;
-        setDisplay(titles[indexRef.current]);
-      }, 4000);
-      return () => clearInterval(interval);
-    }
-
-    const interval = setInterval(() => {
-      indexRef.current = (indexRef.current + 1) % titles.length;
-      const target = titles[indexRef.current];
-      const maxLen = Math.max(display.length, target.length);
-      const delays = Array.from({ length: maxLen }, () => Math.random() * 800);
-
-      const settled = new Array(maxLen).fill(false);
-      const current = display.padEnd(maxLen, ' ').split('');
-
-      const tick = setInterval(() => {
-        const now = Date.now();
-        let allDone = true;
-
-        for (let i = 0; i < maxLen; i++) {
-          if (settled[i]) continue;
-          if (now - start > delays[i] + i * 50) {
-            current[i] = target[i] || '';
-            settled[i] = true;
-          } else {
-            current[i] = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
-            allDone = false;
-          }
-        }
-
-        setDisplay(current.join('').trimEnd());
-        if (allDone) clearInterval(tick);
-      }, 70);
-
-      const start = Date.now();
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
-
-  return (
-    <div className="h-8 sm:h-10 md:h-12 flex items-center font-mono" aria-hidden="true">
-      {display.split('').map((char, i) => (
-        <span
-          key={i}
-          className="inline-block text-lg sm:text-xl md:text-2xl font-semibold text-primary transition-all duration-75"
-        >
-          {char === ' ' ? '\u00A0' : char}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function GraffitiName() {
-  const theme = useThemeStore((s) => s.theme);
-  const base = import.meta.env.BASE_URL;
-
-  return (
-    <div className="mb-3 sm:mb-4 select-none -mx-4 sm:-mx-8 relative" aria-hidden="true">
-      <img
-        src={`${base}phat-pham-graffiti-dark.png`}
-        alt=""
-        className="h-40 sm:h-56 md:h-72 w-auto object-contain transition-opacity duration-300"
-        style={{
-          opacity: theme === 'dark' ? 1 : 0,
-          maskImage: 'radial-gradient(ellipse 70% 70% at center, black 40%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at center, black 40%, transparent 100%)',
-        }}
-        draggable={false}
-      />
-      <img
-        src={`${base}phat-pham-graffiti-light.png`}
-        alt=""
-        className="absolute top-0 left-0 h-40 sm:h-56 md:h-72 w-auto object-contain transition-opacity duration-300"
-        style={{
-          opacity: theme === 'light' ? 1 : 0,
-          maskImage: 'radial-gradient(ellipse 70% 70% at center, black 40%, transparent 100%)',
-          WebkitMaskImage: 'radial-gradient(ellipse 70% 70% at center, black 40%, transparent 100%)',
-        }}
-        draggable={false}
-      />
-    </div>
-  );
-}
-
-function RotatingQuote() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((i) => (i + 1) % quotes.length);
-    }, 8000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="text-center space-y-4 min-h-[120px] flex flex-col items-center justify-center" aria-live="polite" aria-atomic="true">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.5 }}
-          className="space-y-3"
-        >
-          <figure>
-            <blockquote className="text-2xl md:text-3xl font-light italic text-muted-foreground leading-relaxed">
-              "{quotes[index].text}"
-            </blockquote>
-            <figcaption className="text-sm text-muted-foreground/70 mt-3">{quotes[index].author}</figcaption>
-          </figure>
-        </motion.div>
-      </AnimatePresence>
-
-    </div>
-  );
-}
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 640);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-  return isMobile;
 }
 
 function ParallaxSection({ children, offset = 50, className = '' }) {
   const ref = useRef(null);
-  const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const eff = isMobile ? Math.round(offset * 0.3) : offset;
+  const eff = Math.min(offset, 24);
   const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [eff, -eff]);
 
   return (
@@ -236,7 +92,7 @@ export default function MePage() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const heroY = useTransform(heroProgress, [0, 1], [0, prefersReducedMotion ? 0 : 150]);
+  const heroY = useTransform(heroProgress, [0, 1], [0, prefersReducedMotion ? 0 : 64]);
   const heroOpacity = useTransform(heroProgress, [0, 0.8], [1, 0]);
 
   return (
@@ -244,84 +100,27 @@ export default function MePage() {
       <div className="relative">
         <GridBackground />
 
-        <section ref={heroRef} aria-label="Introduction" className="relative min-h-[80vh] sm:min-h-[85vh] flex items-center justify-center px-4 sm:px-6 py-12 sm:py-0">
-          <h1 className="sr-only">{identity.name}, {identity.role}</h1>
+        <section ref={heroRef} aria-labelledby="page-title" className="relative min-h-[72vh] flex items-center justify-center px-4 sm:px-6 py-16">
           <motion.div
             style={{ y: heroY, opacity: heroOpacity }}
-            className="text-center space-y-6 sm:space-y-8 max-w-3xl mx-auto w-full"
+            className="max-w-5xl mx-auto w-full"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, ease: 'easeOut' }}
-              className="flex flex-col items-center"
-            >
-              <GraffitiName />
-              <FlipTitle />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-            >
-              <RotatingQuote />
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.5 }}
-              className="flex items-center justify-center gap-3 sm:gap-4 flex-wrap text-xs sm:text-sm text-muted-foreground"
-            >
-              <span className="flex items-center gap-1.5">
-                <MapPin size={14} aria-hidden="true" />
-                {identity.location}
-              </span>
-              <span className="text-border hidden sm:inline" aria-hidden="true">•</span>
-              <span className="flex items-center gap-1.5">
-                <Mail size={14} aria-hidden="true" />
-                {identity.email}
-              </span>
-              <span className="text-border hidden sm:inline" aria-hidden="true">•</span>
-              <a
-                href={identity.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-primary hover:text-accent transition-colors"
-                aria-label="LinkedIn profile (opens in new tab)"
-              >
-                <LinkedinIcon size={14} />
-                LinkedIn
+            <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-primary mb-5">{identity.role} · {identity.location}</p>
+            <h1 id="page-title" className="text-5xl sm:text-7xl md:text-8xl font-semibold tracking-[-0.06em] leading-[0.95]">{identity.name}<span className="text-primary">.</span></h1>
+            <p className="mt-7 max-w-3xl text-xl sm:text-2xl leading-relaxed text-muted-foreground">{tagline}</p>
+            <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-muted-foreground/80">8+ years across travel, payments, public safety, and e-commerce. Hands-on from product discovery through production.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href={`${import.meta.env.BASE_URL}${identity.cvFile}`} download={identity.cvDownloadName} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors">
+                <Download size={16} aria-hidden="true" /> Download CV
               </a>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
-            >
-              <a
-                href={`${import.meta.env.BASE_URL}${identity.cvFile}`}
-                download={identity.cvDownloadName}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-all hover:shadow-[0_0_20px_rgba(99,102,241,0.3)]"
-                aria-label="Download CV as PDF"
-              >
-                <Download size={16} aria-hidden="true" />
-                Download CV
+              <a href={`mailto:${identity.email}`} className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-border text-sm font-medium hover:border-primary/50 transition-colors">
+                <Mail size={16} aria-hidden="true" /> Get in touch
               </a>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="absolute bottom-3 left-1/2 -translate-x-1/2 hidden sm:flex"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            aria-hidden="true"
-          >
-            <div className="w-4 h-7 rounded-full border-2 border-muted-foreground/20 flex justify-center pt-1.5">
-              <div className="w-0.5 h-1.5 rounded-full bg-primary/40" />
+              <a href={identity.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-3 text-sm text-muted-foreground hover:text-primary transition-colors" aria-label="LinkedIn profile (opens in new tab)">
+                <LinkedinIcon size={15} /> LinkedIn <span aria-hidden="true">↗</span>
+              </a>
             </div>
+            <p className="mt-5 text-xs text-muted-foreground"><MapPin size={13} className="inline mr-1" aria-hidden="true" />Berlin, Germany · <a className="underline underline-offset-4" href={`mailto:${identity.email}`}>{identity.email}</a></p>
           </motion.div>
         </section>
 
@@ -340,21 +139,13 @@ export default function MePage() {
           </ParallaxSection>
         </section>
 
-        <section aria-labelledby="side-projects-title" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
-          <h2 id="side-projects-title" tabIndex={-1} className="scroll-mt-6 flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
-            <Code2 size={20} className="text-primary" aria-hidden="true" />
-            Side projects
-          </h2>
-          {sideProjects.map((project) => (
-            <article key={project.name} className="glass rounded-xl p-5 sm:p-6 space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold text-foreground">{project.url ? <a href={project.url} className="underline underline-offset-4 hover:text-primary">{project.name}</a> : project.name}</h3>
-                <span className="text-sm text-muted-foreground">{project.status}</span>
-              </div>
-              <p className="text-sm sm:text-base text-foreground leading-relaxed">{project.description}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{project.details}</p>
-            </article>
-          ))}
+        <section aria-label="Selected outcomes" className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+          <div className="grid grid-cols-1 sm:grid-cols-3 border-y border-border">
+            {proofPoints.map((point) => <div key={point.value} className="py-5 sm:px-5 border-b sm:border-b-0 sm:border-r last:border-0 border-border">
+              <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-primary">{point.value}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{point.label}</p>
+            </div>)}
+          </div>
         </section>
 
         <section aria-label="Work experience" className="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6 sm:space-y-8 relative">
@@ -376,17 +167,15 @@ export default function MePage() {
               return (
                 <motion.div
                   key={job.company}
-                  className="rounded-xl p-4 sm:p-6 space-y-3 sm:ml-12 backdrop-blur-md transition-all duration-300"
+                  className="rounded-xl p-4 sm:p-6 space-y-3 sm:ml-12 transition-colors duration-200"
                   style={{
                     background: bg,
                     border: `1px solid ${border}`,
-                    boxShadow: `0 0 20px ${bg}, 0 0 60px ${bg}`,
                   }}
                   initial={{ opacity: 0, y: 30, scale: 0.97 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, margin: '-50px' }}
                   transition={{ delay: i * 0.1, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                  whileHover={{ scale: 1.01, boxShadow: `0 0 30px ${border}, 0 0 80px ${bg}` }}
                 >
                   {/* Timeline dot (desktop only) */}
                   <div
@@ -449,6 +238,26 @@ export default function MePage() {
           </div>
         </section>
 
+        <section aria-labelledby="side-projects-title" className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-6">
+          <h2 id="side-projects-title" tabIndex={-1} className="scroll-mt-6 flex items-center justify-center gap-2 text-xl sm:text-2xl font-semibold">
+            <Code2 size={20} className="text-primary" aria-hidden="true" />
+            Side projects
+          </h2>
+          <div className="columns-1 md:columns-2 gap-4">
+          {sideProjects.map((project, index) => (
+            <article key={project.name} className={`glass break-inside-avoid rounded-xl p-5 sm:p-6 space-y-3 mb-4 ${index === 0 ? 'min-h-64' : ''}`}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-foreground">{project.url ? <a href={project.url} className="underline underline-offset-4 hover:text-primary">{project.name}</a> : project.name}</h3>
+                <span className="text-sm text-muted-foreground">{project.status}</span>
+              </div>
+              <p className="text-sm sm:text-base text-foreground leading-relaxed">{project.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{project.details}</p>
+            </article>
+          ))}
+          </div>
+        </section>
+
+
         {/* Technical Skills */}
         <ParallaxSection offset={25}>
           <section aria-label="Technical stack" className="max-w-4xl mx-auto px-6 py-16 space-y-8">
@@ -466,7 +275,6 @@ export default function MePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05, duration: 0.4 }}
-                  whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
                 >
                   <h3 className="text-sm font-medium text-accent">{category}</h3>
                   <div className="flex flex-wrap gap-2">
