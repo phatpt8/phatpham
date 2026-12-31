@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, useScroll, useTransform, useReducedMotion, MotionConfig } from 'motion/react';
-import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download } from 'lucide-react';
+import { MapPin, Mail, Briefcase, Code2, GraduationCap, Download, ShieldCheck } from 'lucide-react';
 import {
   identity,
   about,
@@ -13,6 +13,7 @@ import {
   education,
   hexToRgbTriplet,
   proofPoints,
+  aiHarness,
 } from '../data/profile';
 
 function CompanyLogo({ src, alt, className = '' }) {
@@ -145,6 +146,25 @@ export default function MePage() {
               <p className="text-3xl sm:text-4xl font-semibold tracking-tight text-primary">{point.value}</p>
               <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{point.label}</p>
             </div>)}
+          </div>
+        </section>
+
+        <section aria-labelledby="ai-harness-title" className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16">
+          <div className="rounded-2xl border border-border bg-card/70 p-5 sm:p-8">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs uppercase tracking-[0.18em]">
+              <ShieldCheck size={16} aria-hidden="true" /> AI-native engineering
+            </div>
+            <h2 id="ai-harness-title" className="mt-3 max-w-2xl text-2xl sm:text-3xl font-semibold tracking-tight">{aiHarness.title}</h2>
+            <p className="mt-3 max-w-3xl text-sm sm:text-base leading-relaxed text-muted-foreground">{aiHarness.description}</p>
+            <ol className="mt-7 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-6 gap-y-7">
+              {aiHarness.steps.map((step) => (
+                <li key={step.number} className="border-t border-border pt-3">
+                  <p className="font-mono text-xs text-primary">{step.number}</p>
+                  <h3 className="mt-2 text-base font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

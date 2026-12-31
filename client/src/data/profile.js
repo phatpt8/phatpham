@@ -12,16 +12,27 @@ export const identity = {
 };
 
 export const tagline =
-  'I build customer-facing platforms and payment journeys, from the first product conversation through a safe rollout.';
+  'I build customer-facing platforms and shape AI-native engineering workflows, from product discovery to verified release.';
 
 export const about =
-  'Senior full-stack engineer with 8+ years building customer-facing applications, internal tools, APIs, and microservices across travel, payments, public safety, and e-commerce. I turn user and business needs into scoped technical work, partner closely with product and engineering, and use experiments and production signals to guide what ships next.';
+  'Senior full-stack engineer with 8+ years across travel, payments, public safety, and e-commerce. I use coding agents to accelerate implementation and test work, while product context, explicit guardrails, engineer review, and automated checks keep delivery grounded in user needs and safe to release.';
 
 export const proofPoints = [
   { value: '20+', label: 'markets supported at Omio and Just Eat Takeaway' },
   { value: '42%', label: 'faster time to ship at Just Eat Takeaway' },
   { value: '60%', label: 'faster builds after Axon platform modernization' },
 ];
+
+export const aiHarness = {
+  title: 'AI-native engineering, with a harness around the work.',
+  description: 'Coding agents help with implementation and AI-assisted tests. Engineers stay accountable for the requirements, review, and release decision.',
+  steps: [
+    { number: '01', title: 'Context', description: 'Give each task product goals, acceptance criteria, and the relevant codebase guidance.' },
+    { number: '02', title: 'Guardrails', description: 'Set clear scope, constraints, and verification expectations before agent work begins.' },
+    { number: '03', title: 'Human review', description: 'Check generated changes against the requirements. Treat agent output as a proposal that needs engineering judgment.' },
+    { number: '04', title: 'Verify and improve', description: 'Run automated tests before release, then feed lessons into shared agent skills, MCP guidance, and tooling security.' },
+  ],
+};
 
 export { default as sideProjects } from './side-projects.json';
 
@@ -120,7 +131,7 @@ export const skills = {
   'Cloud & delivery': ['AWS', 'GCP', 'Azure', 'Kubernetes', 'Terraform', 'Argo CD'],
   'Testing & operations': ['Jest', 'Testing Library', 'Cypress', 'Playwright', 'Datadog', 'OpenTelemetry'],
   'Product engineering': ['Experimentation', 'Production observability', 'Technical discovery', 'Cross-team delivery'],
-  'AI & engineering practice': ['Coding agents', 'AI-assisted testing', 'Task guardrails', 'Human review', 'ADRs'],
+  'AI-native engineering': ['Coding agents', 'AI-assisted tests', 'Task context', 'Guardrails', 'Human review', 'MCP guidance', 'Tooling security'],
 };
 
 export const education = {
